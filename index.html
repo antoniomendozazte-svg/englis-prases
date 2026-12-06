@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7fb">
+    <meta name="description" content="Aprende frases en inglés con tarjetas, pronunciación clara y ejercicios de escritura.">
+    <title>English Phrases: Write &amp; Speak</title>
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="English Phrases, inicio">
+          <span class="brand-mark" aria-hidden="true">E</span>
+          <span class="brand-name">English <strong>Phrases</strong></span>
+        </a>
+        <button id="install-button" class="install-button" type="button" hidden>Instalar app</button>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="page-title">
+          <div>
+            <p class="eyebrow">WRITE &amp; SPEAK</p>
+            <h1 id="page-title">Inglés, paso a paso.</h1>
+            <p class="intro-copy">Aprende inglés desde el nivel básico hasta el avanzado.</p>
+          </div>
+          <div class="level-pill"><span aria-hidden="true">✦</span> Niveles A1–C2</div>
+        </section>
+
+        <nav class="mode-switch" aria-label="Modo de aprendizaje">
+          <button class="mode-button is-active" type="button" data-mode="cards" aria-pressed="true">
+            <span aria-hidden="true">▤</span> Tarjetas
+          </button>
+          <button class="mode-button" type="button" data-mode="practice" aria-pressed="false">
+            <span aria-hidden="true">✎</span> Practicar
+          </button>
+          <button class="mode-button" type="button" data-mode="translator" aria-pressed="false">
+            <span aria-hidden="true">⇄</span> Traducir
+          </button>
+        </nav>
+
+        <div id="topic-picker" class="topic-picker">
+          <label for="topic-filter">Tema</label>
+          <select id="topic-filter">
+            <option value="phrases">Frases completas</option>
+            <option value="colors">Colores</option>
+            <option value="alphabet">Alfabeto</option>
+            <option value="consonants">Consonantes</option>
+            <option value="letterExamples">Palabras por letra</option>
+            <option value="vowels">Vocales</option>
+            <option value="numbers">Números</option>
+          </select>
+        </div>
+        <div id="level-picker" class="topic-picker level-picker">
+          <label for="level-filter">Nivel</label>
+          <select id="level-filter">
+            <option value="a1-a2" selected>A1–A2 · Inicial</option>
+            <option value="all">Todos los niveles</option>
+            <option value="a1">A1</option>
+            <option value="a2">A2</option>
+            <option value="b1">B1</option>
+            <option value="b2">B2</option>
+            <option value="c1">C1</option>
+            <option value="c2">C2</option>
+          </select>
+        </div>
+
+        <section id="cards-view" class="learning-view" aria-label="Tarjeta de aprendizaje">
+          <article class="phrase-card">
+            <div class="card-topline">
+              <span id="card-category" class="category-pill">Frase útil</span>
+              <span id="card-count" class="card-count" aria-live="polite"></span>
+            </div>
+            <div class="phrase-content">
+              <div class="phrase-details">
+                <p><span class="detail-label">Se escribe</span><span id="card-written" lang="en"></span></p>
+                <p><span class="detail-label">Se pronuncia</span><span id="card-pronunciation" lang="es"></span></p>
+                <p><span class="detail-label">Traducción</span><span id="card-translation" lang="es"></span></p>
+              </div>
+              <details class="ipa-details">
+                <summary>Pronunciación avanzada (IPA)</summary>
+                <span id="card-pronunciation-ipa" lang="en-fonipa"></span>
+              </details>
+            </div>
+            <div class="card-footer">
+              <div id="phrase-category-filter" class="category-filter">
+                <label class="filter-label" for="category-filter">Filtrar</label>
+                <select id="category-filter">
+                  <option value="all">Todas</option>
+                  <option value="basics">Básicas</option>
+                  <option value="travel">Viajes</option>
+                  <option value="food">Comida</option>
+                </select>
+              </div>
+              <button id="next-button" class="primary-button" type="button">
+                <span id="next-label">Siguiente tarjeta</span><span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+          <p class="helper-text">Elige el nivel para practicar frases desde A1 hasta C2. La guía usa letras en español; abre IPA para ver más detalle.</p>
+        </section>
+
+        <section id="practice-view" class="learning-view" aria-label="Ejercicio de escritura" hidden>
+          <article class="phrase-card practice-card">
+            <div class="card-topline">
+              <span id="practice-category" class="category-pill">Práctica</span>
+              <span class="practice-hint">Escribe en inglés usando la traducción como pista.</span>
+            </div>
+            <div class="practice-controls">
+              <button id="toggle-english" class="quiet-button" type="button" aria-pressed="false">Ocultar inglés</button>
+              <button id="toggle-translation" class="quiet-button" type="button" aria-pressed="false">Ocultar traducción</button>
+              <span id="practice-score" class="practice-score" aria-live="polite">Aciertos: 0 · Intentos: 0</span>
+            </div>
+            <div class="practice-prompt">
+              <p class="phrase-label">TRADUCE ESTA PISTA AL INGLÉS</p>
+              <h2 id="practice-phrase" lang="en"></h2>
+              <p id="practice-translation" class="practice-translation" lang="es"></p>
+              <p id="practice-pronunciation" class="practice-pronunciation" hidden><span>Se pronuncia</span><strong lang="es"></strong></p>
+              <details id="practice-pronunciation-ipa-details" class="ipa-details" hidden>
+                <summary>Pronunciación avanzada (IPA)</summary>
+                <span id="practice-pronunciation-ipa" lang="en-fonipa"></span>
+              </details>
+            </div>
+            <form id="answer-form" class="answer-form">
+              <label id="answer-label" for="answer-input">Escribe la frase en inglés</label>
+              <div class="answer-row">
+                <input id="answer-input" name="answer" type="text" autocomplete="off" autocapitalize="off" placeholder="Escribe tu respuesta en inglés..." required>
+                <button class="primary-button" type="submit">Comprobar</button>
+              </div>
+              <p id="answer-feedback" class="feedback" aria-live="polite"></p>
+            </form>
+            <div class="practice-footer">
+              <button id="practice-next-button" class="text-button" type="button"><span id="practice-next-label">Cambiar tarjeta</span><span aria-hidden="true">→</span></button>
+            </div>
+          </article>
+          <p class="helper-text">Puedes ocultar y mostrar el inglés o la traducción cuando quieras.</p>
+        </section>
+
+        <section id="translator-view" class="learning-view" aria-label="Traductor de español a inglés" hidden>
+          <article class="phrase-card translator-card">
+            <div class="card-topline">
+              <span class="category-pill">Español → Inglés</span>
+              <span class="practice-hint">Online para frases nuevas</span>
+            </div>
+            <form id="translate-form" class="translate-form">
+              <label for="spanish-input">Escribe una palabra o frase en español</label>
+              <textarea id="spanish-input" name="spanish" rows="3" maxlength="500" placeholder="Por ejemplo: Necesito ayuda" aria-describedby="translator-examples" required></textarea>
+              <button id="translate-submit" class="primary-button" type="submit"><span id="translate-button-label">Traducir</span><span aria-hidden="true">→</span></button>
+              <p id="translator-examples" class="translator-examples">Hasta 500 caracteres. Prueba: “Necesito ayuda”, “¿Cómo estás?” o “azul”.</p>
+            </form>
+            <section id="translate-result" class="translate-result" aria-live="polite" hidden>
+              <p id="translate-feedback" class="feedback"></p>
+              <div id="translate-answer" hidden>
+                <p class="phrase-label">SE ESCRIBE EN INGLÉS</p>
+                <h2 id="translated-english" lang="en"></h2>
+                <p class="translation-pronunciation"><span>Pronunciación aproximada</span><strong id="translated-pronunciation" lang="es"></strong></p>
+                <button id="translated-speak" class="text-button" type="button" aria-label="Escuchar la traducción en inglés">Escuchar en inglés</button>
+                <details class="ipa-details">
+                  <summary>Pronunciación avanzada (IPA)</summary>
+                  <span id="translated-pronunciation-ipa" lang="en-fonipa"></span>
+                </details>
+              </div>
+            </section>
+          </article>
+          <p class="helper-text">Para texto nuevo, se consulta un servicio de traducción y Free Dictionary para la guía escrita. La guía es aproximada; usa “Escuchar en inglés” para oír la voz inglesa disponible en tu dispositivo. Requiere internet y los servicios pueden tener límites de uso.</p>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <p>Hecha para aprender un poco cada día.</p>
+        <p class="install-help">En iPhone o iPad: usa <strong>Compartir → Añadir a pantalla de inicio</strong>. En otras plataformas, busca <strong>Instalar aplicación</strong> en el menú del navegador.</p>
+      </footer>
+    </div>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

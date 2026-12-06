@@ -1,0 +1,19 @@
+{
+  "name": "English Phrases: Write & Speak",
+  "short_name": "English Phrases",
+  "description": "Aprende frases en inglés con tarjetas, pronunciación aproximada y ejercicios de escritura.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7fb",
+  "theme_color": "#f6f7fb",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
